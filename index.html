@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0808" />
+  <title>EthnoCount — скачать приложение</title>
+  <meta name="description" content="EthnoCount — финансовая система управления филиалами и переводами. Скачайте версию для Android, iOS, Windows, macOS или Linux." />
+
+  <!-- Open Graph для шеринга в мессенджерах -->
+  <meta property="og:title" content="EthnoCount — скачать" />
+  <meta property="og:description" content="Многофилиальная бухгалтерия с переводами, инвойсами и аналитикой. Android, iOS, Desktop." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icon-512.png" />
+
+  <!-- Inline SVG-фавиконка: чтобы страница работала и через double-click
+       (file://), без отдельных файлов. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='14' fill='%230D0808'/&gt;&lt;text x='32' y='44' text-anchor='middle' font-family='-apple-system,Segoe UI,Inter,sans-serif' font-weight='800' font-size='40' fill='%23c4a36c'&gt;E&lt;/text&gt;&lt;/svg&gt;" />
+
+  <style>
+    :root {
+      --bg: #faf8f6;
+      --bg-elev: #ffffff;
+      --bg-hero: linear-gradient(135deg, #1a1212 0%, #0D0808 100%);
+      --text: #0F1729;
+      --text-soft: #57607a;
+      --text-inv: #f5f1ea;
+      --text-inv-soft: #b6a8a3;
+      --primary: #0D0808;
+      --primary-accent: #c4a36c;
+      --border: rgba(15, 23, 41, 0.12);
+      --shadow: 0 8px 32px rgba(13, 8, 8, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0707;
+        --bg-elev: #14100f;
+        --text: #F1F3F8;
+        --text-soft: #98a0b6;
+        --primary: #F1F3F8;
+        --border: rgba(241, 243, 248, 0.12);
+        --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Roboto", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      background: var(--bg-hero);
+      color: var(--text-inv);
+      padding: 64px 24px 88px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 20%, rgba(196, 163, 108, 0.18), transparent 35%),
+                        radial-gradient(circle at 80% 80%, rgba(196, 163, 108, 0.12), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--primary-accent);
+      color: #0D0808;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(196, 163, 108, 0.4);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      font-weight: 800;
+    }
+
+    .lead {
+      color: var(--text-inv-soft);
+      max-width: 640px;
+      margin: 0 auto 32px;
+      font-size: 17px;
+    }
+
+    .meta {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-inv-soft);
+      font-size: 13px;
+    }
+
+    .meta .dot { opacity: 0.5; }
+
+    .meta .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(196, 163, 108, 0.18);
+      color: var(--primary-accent);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: -56px auto 0;
+      padding: 0 24px 80px;
+      position: relative;
+    }
+
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .platform {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .platform:hover { transform: translateY(-3px); }
+
+    .platform.detected {
+      border-color: var(--primary-accent);
+      box-shadow: 0 12px 40px rgba(196, 163, 108, 0.2);
+    }
+
+    .platform-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .platform-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(13, 8, 8, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .platform-icon { background: rgba(241, 243, 248, 0.08); }
+    }
+
+    .platform-icon svg { width: 24px; height: 24px; }
+
+    .platform-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .platform-subtitle {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .detected-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary-accent);
+      text-transform: uppercase;
+    }
+
+    .download-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .download {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(13, 8, 8, 0.04);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.15s ease, transform 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .download { background: rgba(241, 243, 248, 0.06); }
+    }
+
+    .download:hover {
+      background: var(--primary);
+      color: var(--bg);
+      transform: translateX(2px);
+    }
+
+    .download--primary {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    .download--primary:hover {
+      background: var(--primary-accent);
+      color: #0D0808;
+    }
+
+    .download-meta {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.7;
+      letter-spacing: 0.02em;
+    }
+
+    .download-arrow { font-size: 18px; line-height: 1; }
+
+    .download.unavailable {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: rgba(13, 8, 8, 0.04) !important;
+      color: var(--text-soft) !important;
+      transform: none !important;
+    }
+    .download.unavailable .download-arrow { content: "✕"; }
+
+    /* Toast — дружелюбная замена браузерному 404 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--primary);
+      color: var(--bg);
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      font-size: 14px;
+      font-weight: 500;
+      max-width: calc(100vw - 32px);
+      z-index: 9999;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .platform-extra {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .platform-extra a {
+      color: var(--primary-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .platform-extra a:hover { text-decoration: underline; }
+
+    .features {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature {
+      padding: 18px 4px;
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .feature-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 12px;
+    }
+
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 18px 72px; }
+      main { padding: 0 16px 56px; }
+      .platform { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div class="brand-name">EthnoCount</div>
+      </div>
+      <h1>Скачайте приложение для вашего устройства</h1>
+      <p class="lead">
+        Финансовая платформа для управления филиалами, переводами, клиентами и бухгалтерией.
+        Работает офлайн, синхронизируется в реальном времени.
+      </p>
+      <div class="meta">
+        <span class="badge" id="version-badge">Версия 1.0.0</span>
+        <span class="dot">•</span>
+        <span id="release-date">Сборка: —</span>
+        <span class="dot">•</span>
+        <span>5 платформ</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="platforms" id="platforms">
+
+      <!-- ANDROID -->
+      <article class="platform" data-platform="android">
+        <div class="platform-head">
+          <div class="platform-icon">
+            <!-- Android robot -->
+            <svg viewBox="0 0 24 24" fill="#3DDC84" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.523 15.341a1.108 1.108 0 1 1 0-2.215 1.108 1.108 0 0 1 0 2.215m-11.046 0a1.108 1.108 0 1 1 0-2.215 1.108 1.108 0 0 1 0 2.215m11.444-6.018l2.214-3.834a.46.46 0 0 0-.797-.46l-2.244 3.886A13.7 13.7 0 0 0 12 7.747a13.7 13.7 0 0 0-5.094.998L4.662 4.929a.46.46 0 1 0-.797.46l2.214 3.834C2.282 11.314 0 14.708 0 18.5h24c0-3.792-2.282-7.186-6.079-9.177"/>
+            </svg>
+          </div>
+          <div>
+            <div class="platform-title">Android</div>
+            <div class="platform-subtitle">Телефоны и планшеты</div>
+          </div>
+          <span class="detected-tag" data-detected-tag>Это вы</span>
+        </div>
+        <div class="download-list">
+          <a class="download download--primary" href="./builds/ethnocount.apk" data-asset="ethnocount.apk" data-size-key="apk">
+            <span>Скачать APK</span>
+            <span class="download-meta" data-size="apk">~ 80 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+          <a class="download" href="https://play.google.com/store/apps/details?id=com.example.ethnocount" rel="noopener">
+            <span>Google Play</span>
+            <span class="download-arrow">→</span>
+          </a>
+        </div>
+        <p class="platform-extra">
+          Установка APK: разрешите «Установка из неизвестных источников» в настройках. Минимальная версия — Android 7.0.
+        </p>
+      </article>
+
+      <!-- iOS -->
+      <article class="platform" data-platform="ios">
+        <div class="platform-head">
+          <div class="platform-icon">
+            <!-- Apple -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="platform-title">iOS</div>
+            <div class="platform-subtitle">iPhone и iPad</div>
+          </div>
+          <span class="detected-tag" data-detected-tag>Это вы</span>
+        </div>
+        <div class="download-list">
+          <a class="download download--primary" href="https://testflight.apple.com/join/REPLACE_TESTFLIGHT_CODE" rel="noopener">
+            <span>TestFlight (бета)</span>
+            <span class="download-arrow">→</span>
+          </a>
+          <a class="download" href="https://apps.apple.com/app/ethnocount/id000000000" rel="noopener">
+            <span>App Store</span>
+            <span class="download-arrow">→</span>
+          </a>
+        </div>
+        <p class="platform-extra">
+          На iOS нельзя установить .ipa напрямую — используйте TestFlight (для тестеров) или App Store (для всех).
+        </p>
+      </article>
+
+      <!-- WINDOWS -->
+      <article class="platform" data-platform="windows">
+        <div class="platform-head">
+          <div class="platform-icon">
+            <!-- Windows -->
+            <svg viewBox="0 0 24 24" fill="#0078D4" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+            </svg>
+          </div>
+          <div>
+            <div class="platform-title">Windows</div>
+            <div class="platform-subtitle">10 / 11 (x64)</div>
+          </div>
+          <span class="detected-tag" data-detected-tag>Это вы</span>
+        </div>
+        <div class="download-list">
+          <a class="download download--primary" href="./builds/EthnoCount-windows-portable.zip" data-asset="EthnoCount-windows-portable.zip" data-size-key="win-zip">
+            <span>Portable (.zip)</span>
+            <span class="download-meta" data-size="win-zip">~ 50 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+          <a class="download" href="./builds/EthnoCount-Setup.exe" data-asset="EthnoCount-Setup.exe" data-size-key="win-exe">
+            <span>Установщик (.exe)</span>
+            <span class="download-meta" data-size="win-exe">~ 45 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+        </div>
+        <p class="platform-extra">
+          Если SmartScreen ругается — нажмите «Подробнее» → «Выполнить в любом случае».
+        </p>
+      </article>
+
+      <!-- macOS -->
+      <article class="platform" data-platform="macos">
+        <div class="platform-head">
+          <div class="platform-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="platform-title">macOS</div>
+            <div class="platform-subtitle">Apple Silicon / Intel</div>
+          </div>
+          <span class="detected-tag" data-detected-tag>Это вы</span>
+        </div>
+        <div class="download-list">
+          <a class="download download--primary" href="./builds/EthnoCount-arm64.dmg" data-asset="EthnoCount-arm64.dmg" data-size-key="mac-arm">
+            <span>Apple Silicon (.dmg)</span>
+            <span class="download-meta" data-size="mac-arm">~ 60 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+          <a class="download" href="./builds/EthnoCount-x64.dmg" data-asset="EthnoCount-x64.dmg" data-size-key="mac-x64">
+            <span>Intel (.dmg)</span>
+            <span class="download-meta" data-size="mac-x64">~ 65 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+        </div>
+        <p class="platform-extra">
+          При первом запуске: правая кнопка → «Открыть» (приложение пока не нотаризовано).
+        </p>
+      </article>
+
+      <!-- LINUX -->
+      <article class="platform" data-platform="linux">
+        <div class="platform-head">
+          <div class="platform-icon">
+            <svg viewBox="0 0 24 24" fill="#FCC624" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.2-.485.346-.688.682-.069.252-.117.5-.142.751-.044.5.04.798.064 1.198.024.4.012.794-.111 1.124-.355 1.027-.401 1.745-.139 2.05.262.305.913.343 1.834.5.871.157 1.957.376 2.737.916.706.482 1.471.973 2.301 1.182.502.122 1.044.21 1.587.207.728-.002 1.481-.205 2.196-.575 1.045-.555 1.851-1.296 2.792-1.654 1.047-.376 1.825-.482 2.376-.728.55-.246.842-.529.94-.952.114-.526-.169-1.298-.598-2.298-.231-.535-.297-1.024-.219-1.469.078-.435.275-.823.523-1.135.246-.314.488-.553.731-.745.151-.123.314-.25.504-.428a.535.535 0 00.057-.077c.156-.215.323-.46.36-.732.038-.27-.064-.518-.243-.75-.18-.234-.422-.428-.753-.535-.49-.16-.94-.16-1.382-.123-.376.029-.766.084-1.144.075-.367-.011-.683-.146-.965-.4-.265-.236-.486-.51-.66-.785a3.354 3.354 0 01-.33-.711.434.434 0 00-.118-.143c-.184-.158-.444-.336-.67-.531-.226-.196-.408-.402-.519-.591-.139-.232-.193-.485-.193-.769 0-.495.166-.97.3-1.466.227-.838.484-1.679.4-2.483-.064-.625-.252-1.232-.55-1.79-.299-.557-.722-1.052-1.27-1.402-.85-.541-1.93-.706-2.755-.706z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="platform-title">Linux</div>
+            <div class="platform-subtitle">x86_64</div>
+          </div>
+          <span class="detected-tag" data-detected-tag>Это вы</span>
+        </div>
+        <div class="download-list">
+          <a class="download download--primary" href="./builds/EthnoCount-x86_64.AppImage" data-asset="EthnoCount-x86_64.AppImage" data-size-key="appimage">
+            <span>AppImage</span>
+            <span class="download-meta" data-size="appimage">~ 70 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+          <a class="download" href="./builds/ethnocount.deb" data-asset="ethnocount.deb" data-size-key="deb">
+            <span>.deb (Debian/Ubuntu)</span>
+            <span class="download-meta" data-size="deb">~ 60 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+          <a class="download" href="./builds/ethnocount.tar.gz" data-asset="ethnocount.tar.gz" data-size-key="targz">
+            <span>.tar.gz (общий)</span>
+            <span class="download-meta" data-size="targz">~ 65 МБ</span>
+            <span class="download-arrow">↓</span>
+          </a>
+        </div>
+        <p class="platform-extra">
+          AppImage: <code>chmod +x EthnoCount-x86_64.AppImage &amp;&amp; ./EthnoCount-x86_64.AppImage</code>
+        </p>
+      </article>
+
+      <!-- WEB / Browser -->
+      <article class="platform" data-platform="web">
+        <div class="platform-head">
+          <div class="platform-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="platform-title">Веб-версия</div>
+            <div class="platform-subtitle">В любом браузере</div>
+          </div>
+        </div>
+        <div class="download-list">
+          <a class="download download--primary" href="./app/" target="_blank" rel="noopener">
+            <span>Открыть в браузере</span>
+            <span class="download-arrow">→</span>
+          </a>
+        </div>
+        <p class="platform-extra">
+          Без установки — для быстрого доступа с любого компьютера. Прогрессивное приложение (PWA).
+        </p>
+      </article>
+
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Реалтайм</div>
+        <div class="feature-desc">Изменения видны во всех филиалах сразу — Supabase Realtime.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">RLS-защита</div>
+        <div class="feature-desc">Доступ к данным филиала только у назначенных пользователей.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">Word-инвойсы</div>
+        <div class="feature-desc">Скачивание профессионального инвойса по любому переводу.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Excel-отчёты</div>
+        <div class="feature-desc">История переводов, журнал операций, оборотно-сальдовая.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <p>
+      © <span id="year">2026</span> EthnoCount. Все права защищены.
+      &nbsp;•&nbsp; <a href="./privacy.html">Политика конфиденциальности</a>
+      &nbsp;•&nbsp; <a href="mailto:support@ethnocount.app">Поддержка</a>
+    </p>
+  </footer>
+
+  <script>
+    // ─── Auto-detect OS and highlight the matching platform card ─────────
+    (function () {
+      var ua = navigator.userAgent;
+      var platform = null;
+
+      if (/android/i.test(ua)) {
+        platform = 'android';
+      } else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        platform = 'ios';
+      } else if (/win/i.test(ua) && !/phone/i.test(ua)) {
+        platform = 'windows';
+      } else if (/mac/i.test(ua)) {
+        platform = 'macos';
+      } else if (/linux/i.test(ua)) {
+        platform = 'linux';
+      }
+
+      // Highlight the matching card and show "Это вы" tag.
+      document.querySelectorAll('[data-platform]').forEach(function (card) {
+        var tag = card.querySelector('[data-detected-tag]');
+        if (tag) tag.style.display = 'none';
+      });
+
+      if (platform) {
+        var card = document.querySelector('[data-platform="' + platform + '"]');
+        if (card) {
+          card.classList.add('detected');
+          var tag = card.querySelector('[data-detected-tag]');
+          if (tag) tag.style.display = '';
+          // Bring detected card to the top on mobile.
+          if (window.matchMedia('(max-width: 700px)').matches) {
+            var grid = document.getElementById('platforms');
+            if (grid && card.parentElement === grid) {
+              grid.insertBefore(card, grid.firstChild);
+            }
+          }
+        }
+      }
+
+      // ─── Build metadata ───────────────────────────────────────────────
+      // Inlined defaults so the page works через двойной клик (file://),
+      // где fetch заблокирован браузером. На HTTP-сервере загрузим
+      // /builds/version.json и поверх обновим поля свежими значениями.
+      var defaults = {
+        version: '1.0.0+1',
+        date: '2026-04-28',
+        sizes: {
+          'apk': '~ 80 МБ',
+          'win-exe': '~ 45 МБ',
+          'win-zip': '~ 50 МБ',
+          'mac-arm': '~ 60 МБ',
+          'mac-x64': '~ 65 МБ',
+          'appimage': '~ 70 МБ',
+          'deb': '~ 60 МБ',
+          'targz': '~ 65 МБ'
+        }
+      };
+
+      // ─── GitHub Releases ──────────────────────────────────────────────
+      // Лендинг тянет последний релиз из этого репозитория. Кнопки
+      // автоматически указывают на browser_download_url каждого asset,
+      // размеры — реальные. Чтобы отключить — поставьте null.
+      var GITHUB_REPO = 'farruhsho/ethnocount';
+
+      function applyMeta(info) {
+        if (!info) return;
+        if (info.version) {
+          document.getElementById('version-badge').textContent =
+            'Версия ' + info.version;
+        }
+        if (info.date) {
+          document.getElementById('release-date').textContent =
+            'Сборка: ' + info.date;
+        }
+        if (info.sizes) {
+          Object.keys(info.sizes).forEach(function (key) {
+            var el = document.querySelector('[data-size="' + key + '"]');
+            if (el) el.textContent = info.sizes[key];
+          });
+        }
+      }
+
+      // 1) Сразу применяем встроенные значения — даже без сети.
+      applyMeta(defaults);
+
+      // 2) Если открыто по http(s) — обновим из version.json. На file://
+      //    fetch выкинет ошибку, но страница уже валидна.
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        fetch('./builds/version.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(applyMeta)
+          .catch(function () { /* ignore — defaults уже применены */ });
+      }
+
+      // 3) GitHub Releases: если задан GITHUB_REPO, спросим API о
+      //    последнем релизе. У него есть browser_download_url + size
+      //    каждого asset — этим перезапишем href и размеры. Это самый
+      //    надёжный путь: пользователь нажимает Скачать и тянет
+      //    файл с github.com напрямую (CDN GitHub-а).
+      function fmtBytes(n) {
+        var mb = n / 1048576;
+        if (mb >= 100) return mb.toFixed(0) + ' МБ';
+        if (mb >= 10)  return mb.toFixed(1) + ' МБ';
+        return mb.toFixed(2) + ' МБ';
+      }
+
+      if (GITHUB_REPO &&
+          (location.protocol === 'http:' || location.protocol === 'https:')) {
+        fetch('https://api.github.com/repos/' + GITHUB_REPO + '/releases/latest', {
+          headers: { 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel || !rel.assets) return;
+          var byName = {};
+          rel.assets.forEach(function (a) { byName[a.name] = a; });
+
+          // Обновляем версию и дату из релиза.
+          if (rel.tag_name) {
+            document.getElementById('version-badge').textContent =
+              'Версия ' + rel.tag_name.replace(/^v/, '');
+          }
+          if (rel.published_at) {
+            document.getElementById('release-date').textContent =
+              'Сборка: ' + rel.published_at.slice(0, 10);
+          }
+
+          // Перевешиваем ссылки: data-asset → browser_download_url.
+          document.querySelectorAll('a[data-asset]').forEach(function (a) {
+            var name = a.getAttribute('data-asset');
+            var asset = byName[name];
+            if (asset) {
+              a.setAttribute('href', asset.browser_download_url);
+              a.classList.remove('unavailable');
+              a.removeAttribute('aria-disabled');
+              var arrow = a.querySelector('.download-arrow');
+              if (arrow) arrow.textContent = '↓';
+              var meta = a.querySelector('.download-meta');
+              if (meta && asset.size) meta.textContent = fmtBytes(asset.size);
+            } else {
+              // Asset нет в релизе — пометим как недоступный.
+              markUnavailable(a);
+            }
+          });
+        })
+        .catch(function (e) {
+          console.warn('GitHub Releases fetch failed:', e);
+        });
+      }
+
+      // Year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // ─── Smart download links ─────────────────────────────────────────
+      // Если файл недоступен (404 от Caddy / нет в папке builds/), не даём
+      // браузеру вывалить голый "Not Found", а показываем toast и помечаем
+      // кнопку. На file:// HEAD не отрабатывает — там клик просто работает
+      // как обычная ссылка (пользователь увидит ошибку браузера, как и раньше).
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 4500);
+      }
+
+      function isLocalBinary(href) {
+        // Только относительные ссылки на ./builds/... проверяем.
+        // Внешние (Google Play, App Store, TestFlight) не трогаем.
+        return /^\.?\/?builds\//.test(href);
+      }
+
+      function markUnavailable(link) {
+        link.classList.add('unavailable');
+        link.setAttribute('aria-disabled', 'true');
+        var arrow = link.querySelector('.download-arrow');
+        if (arrow) arrow.textContent = '✕';
+        var meta = link.querySelector('.download-meta');
+        if (meta) meta.textContent = 'скоро';
+      }
+
+      // На http(s), но БЕЗ GITHUB_REPO — превентивно проверяем доступность
+      // локальных бинарников. С GITHUB_REPO ссылки всё равно перезапишутся
+      // на github.com, и HEAD-чек на ./builds/ был бы только race-условием.
+      if (!GITHUB_REPO &&
+          (location.protocol === 'http:' || location.protocol === 'https:')) {
+        document.querySelectorAll('a.download').forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          if (!isLocalBinary(href)) return;
+          fetch(href, { method: 'HEAD', cache: 'no-store' })
+            .then(function (r) {
+              if (!r.ok) markUnavailable(a);
+            })
+            .catch(function () { markUnavailable(a); });
+        });
+      }
+
+      // Перехватываем клик: если уже помечено как unavailable —
+      // показываем toast, не даём браузеру открыть 404.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a.download');
+        if (!a) return;
+        if (a.classList.contains('unavailable')) {
+          e.preventDefault();
+          showToast('Сборка для этой платформы пока не готова. Загляните позже или напишите на support@ethnocount.app');
+          return;
+        }
+        // Иначе — обычная навигация (браузер скачает файл).
+      });
+    })();
+  </script>
+</body>
+</html>

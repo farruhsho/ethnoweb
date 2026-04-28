@@ -1,0 +1,12 @@
+# Бинарники не коммитим — они в Releases / артефактах CI / в S3 / на VPS.
+builds/*.apk
+builds/*.ipa
+builds/*.exe
+builds/*.dmg
+builds/*.zip
+builds/*.tar.gz
+builds/*.AppImage
+builds/*.deb
+
+# Flutter web build, если положили рядом
+app/
